@@ -1,0 +1,17 @@
+import express from 'express';
+import { env } from './config/env.service.js';
+import authRouter from './module/auth/auth.controller.js';
+import { globalHandlingErros } from './common/utils/handlingError.js';
+import { databaseConnection } from './dataBase/connection.js';
+import { redisDatabaseConnection } from './dataBase/redis/redis.service.js';
+const app = express();
+app.use(express.json());
+app.use('/auth', authRouter);
+databaseConnection();
+redisDatabaseConnection.connect();
+// globalHandlingError
+app.use(globalHandlingErros);
+// listen 
+app.listen(env.port, () => {
+    console.log({ message: `server is run successfully in port ${env.port}` });
+});
