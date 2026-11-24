@@ -3,7 +3,7 @@ import type { Response } from "express"
 
 export interface ISuccess {
     res: Response
-    data: unknown
+    data?: unknown
     message?: string
     status?: number
 }

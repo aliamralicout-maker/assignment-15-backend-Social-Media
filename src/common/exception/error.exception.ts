@@ -28,8 +28,19 @@ export class NotFoundException extends ApplicationException {
     constructor(
         message = 'Not Found',
         extra: unknown = null,
-        cause: unknown
+        cause: unknown = null
     ) {
         super(message, 404, extra, cause)
+    }
+}
+
+
+export class ConflictException extends ApplicationException {
+    constructor(
+        message: string,
+        extra: unknown = null,
+        cause: unknown = null
+    ) {
+        super(message , 403 , extra , cause)
     }
 }

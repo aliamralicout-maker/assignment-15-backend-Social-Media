@@ -1,30 +1,50 @@
 import { Schema, model } from "mongoose";
-import type {IUser} from '../../common/interface/user.interface.js'
+import type { IUser } from '../../common/interface/user.interface.js'
+import { checkRole } from "../../common/enums/enum.js";
 
 const userSchema = new Schema<IUser>({
-    name:{
+    name: {
         type: String,
         required: true,
     },
-    email:{
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    password: {
         type: String,
         required: true,
     },
-    password:{
-        type: String,
-        required: true,
-    },
-    isVerfied:{
+    isVerfied: {
         type: Boolean,
         default: false
     },
-    phone:{
+    phone: {
         type: String
     },
-    age:{
-        type:Number
+    age: {
+        type: Number
+    },
+    role: {
+        type: Number,
+        default: checkRole.user
+    },
+    followers: {
+        type: [Schema.Types.ObjectId],
+        ref: "user",
+        default: []
+    },
+    following: {
+        type: [Schema.Types.ObjectId],
+        ref: "user",
+        default: []
+    },
+    isPrivate: {
+        type: Boolean,
+        default: false
     }
-},{timestamps: true})
+}, { timestamps: true })
 
-export const userModel = model<IUser>('user' , userSchema)
+export const userModel = model<IUser>('user', userSchema)
 

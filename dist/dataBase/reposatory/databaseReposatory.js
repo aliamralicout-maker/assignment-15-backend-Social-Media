@@ -4,7 +4,7 @@ export class databaseReposatroy {
         this.model = model;
         this.model = model;
     }
-    create(data) {
+    create({ data }) {
         return this.model.create(data);
     }
     findAll({ filter, select, populate }) {

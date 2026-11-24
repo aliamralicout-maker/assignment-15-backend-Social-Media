@@ -1,4 +1,5 @@
 import { Schema, model } from "mongoose";
+import { checkRole } from "../../common/enums/enum.js";
 const userSchema = new Schema({
     name: {
         type: String,
@@ -7,6 +8,7 @@ const userSchema = new Schema({
     email: {
         type: String,
         required: true,
+        unique: true
     },
     password: {
         type: String,
@@ -21,6 +23,10 @@ const userSchema = new Schema({
     },
     age: {
         type: Number
+    },
+    role: {
+        type: Number,
+        default: checkRole.user
     }
 }, { timestamps: true });
 export const userModel = model('user', userSchema);

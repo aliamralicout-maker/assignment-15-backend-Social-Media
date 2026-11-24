@@ -1,11 +1,19 @@
+import type { checkRole } from "../enums/enum.js"
 
 
 
 export interface IUser {
+    _id?:string | undefined
     name: string
     email: string
     password: string
-    isVerfied?: boolean
-    phone?: string
-    age?: number
+    confirmPassword?:string | undefined
+    isVerfied?: boolean | undefined
+    phone?: string  | undefined
+    age?: number |undefined
+    role?:checkRole  | undefined
+
+    followers?: string[]
+    following?: string[]
+    isPrivate?: boolean
 }

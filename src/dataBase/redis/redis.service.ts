@@ -19,8 +19,8 @@ export class DatabaseRedis {
         })
     }
 
-    connect() {
-        this.client.connect
+    async connect() {
+        await this.client.connect()
         console.log({ message: "Redis Is Connected Successfully" })
     }
 

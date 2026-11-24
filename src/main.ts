@@ -2,6 +2,7 @@
 import express from 'express'
 import {env} from './config/env.service.js'
 import authRouter from './module/auth/auth.controller.js'
+import userRouter from './module/user/user.controller.js'
 import { globalHandlingErros } from './common/utils/handlingError.js'
 import { databaseConnection } from './dataBase/connection.js'
 import { redisDatabaseConnection } from './dataBase/redis/redis.service.js'
@@ -10,7 +11,7 @@ import { redisDatabaseConnection } from './dataBase/redis/redis.service.js'
 const app = express()
 app.use(express.json())
 app.use('/auth' , authRouter)
-
+app.use("/user", userRouter)
 
 databaseConnection()
 redisDatabaseConnection.connect()

@@ -11,18 +11,19 @@ export class DatabaseRedis {
             console.log(error);
         });
     }
-    connect() {
-        this.client.connect;
+    async connect() {
+        await this.client.connect();
         console.log({ message: "Redis Is Connected Successfully" });
     }
-    export set = async ({ key, value, ttl = undefined }) => {
-        if (typeof value !== 'string') {
-            value = JSON.stringify(value);
-        }
-        return await redisClient.set(key, value, { EX: ttl });
-    };
-    export get = async ({ key }) => {
-        const data = await redisClient.get(key);
+    async set({ key, value, ttl }) {
+        const data = typeof value === 'string' ? value : JSON.stringify(value) ?? 'null';
+        return await this.client.set(key, data, { EX: ttl });
+    }
+    ;
+    async get({ key }) {
+        const data = await this.client.get(key);
+        if (data === null)
+            return null;
         let result;
         try {
             result = JSON.parse(data);
@@ -31,10 +32,10 @@ export class DatabaseRedis {
             result = data;
         }
         return result;
-    };
-    export ttl = async ({ key }) => await redisClient.ttl(key);
-    export exists = async ({ key }) => await redisClient.exists(key);
-    export del = async ({ keys }) => await redisClient.del(keys);
-    export keys = async ({ prefix }) => await redisClient.keys(`${prefix}`);
+    }
+    ttl = async ({ key }) => await this.client.ttl(key);
+    exists = async ({ key }) => await this.client.exists(key);
+    del = async ({ keys }) => await this.client.del(keys);
+    keys = async ({ prefix }) => await this.client.keys(`${prefix}`);
 }
 export const redisDatabaseConnection = new DatabaseRedis();

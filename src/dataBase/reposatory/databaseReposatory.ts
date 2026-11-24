@@ -10,7 +10,7 @@ export class databaseReposatroy<TRow> {
         this.model = model
     }
 
-    create({data}: {data: TRow}) {
+    create({ data }: { data: TRow }) {
         return this.model.create(data)
     }
 
@@ -48,6 +48,10 @@ export class databaseReposatroy<TRow> {
 
     update(id: string, data: Partial<TRow>) {
         return this.model.findByIdAndUpdate(id, data);
+    }
+
+    findByIdAndUpdate(id: string, data: any) {
+        return this.model.findByIdAndUpdate(id,data,{ new: true })
     }
 
 }

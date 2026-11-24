@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express"
 import type { ZodError, ZodType } from "zod"
-import { BadRequstException } from "../exception/error.exception.js"
+import { BadRequstException } from "../../../common/exception/error.exception.js"
 
 // type validationKey = 'body' | 'params' | 'query'
 type validationKey = keyof Request
