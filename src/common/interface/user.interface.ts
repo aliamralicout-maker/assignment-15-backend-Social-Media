@@ -12,7 +12,6 @@ export interface IUser {
     phone?: string  | undefined
     age?: number |undefined
     role?:checkRole  | undefined
-
     followers?: string[]
     following?: string[]
     isPrivate?: boolean

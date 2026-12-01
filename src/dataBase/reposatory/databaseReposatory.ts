@@ -51,7 +51,19 @@ export class databaseReposatroy<TRow> {
     }
 
     findByIdAndUpdate(id: string, data: any) {
-        return this.model.findByIdAndUpdate(id,data,{ new: true })
+        return this.model.findByIdAndUpdate(id, data, { new: true })
+    }
+
+    updateOne(filter: QueryFilter <TRow>, data?: Partial<TRow>) {
+        return this.model.findOneAndUpdate(
+            filter,
+            data,
+            { new: true }
+        )
+    }
+
+    deleteOne(filter: QueryFilter <TRow>) {
+        return this.model.findOneAndDelete(filter);
     }
 
 }
