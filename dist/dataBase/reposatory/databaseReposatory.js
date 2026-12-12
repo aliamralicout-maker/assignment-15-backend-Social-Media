@@ -35,4 +35,13 @@ export class databaseReposatroy {
     update(id, data) {
         return this.model.findByIdAndUpdate(id, data);
     }
+    findByIdAndUpdate(id, data) {
+        return this.model.findByIdAndUpdate(id, data, { new: true });
+    }
+    updateOne(filter, data) {
+        return this.model.findOneAndUpdate(filter, data, { new: true });
+    }
+    deleteOne(filter) {
+        return this.model.findOneAndDelete(filter);
+    }
 }

@@ -1,6 +1,6 @@
 
 
-export enum multerStorage {
+export enum multerEnum {
     memoryStrorage = "memoryStorage",
     diskStorage = "diskStorage"
 }

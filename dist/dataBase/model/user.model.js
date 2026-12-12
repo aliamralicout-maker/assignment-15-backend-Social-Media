@@ -27,6 +27,20 @@ const userSchema = new Schema({
     role: {
         type: Number,
         default: checkRole.user
+    },
+    followers: {
+        type: [Schema.Types.ObjectId],
+        ref: "user",
+        default: []
+    },
+    following: {
+        type: [Schema.Types.ObjectId],
+        ref: "user",
+        default: []
+    },
+    isPrivate: {
+        type: Boolean,
+        default: false
     }
 }, { timestamps: true });
 export const userModel = model('user', userSchema);

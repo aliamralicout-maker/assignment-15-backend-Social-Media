@@ -15,4 +15,97 @@ export class UserService {
         // const { password, ...safeUser } = userExiste
         return { message: 'found user', data: userExiste };
     }
+    async updateProfile(id, data) {
+        const { newName, newEmail, newAge } = data;
+        if (newEmail) {
+            const findEmail = await this.userReposatory.findOne({
+                filter: { email: newEmail }
+            });
+            if (findEmail && findEmail._id && findEmail._id.toString() !== id) {
+                throw new BadRequstException("Email already exists");
+            }
+        }
+        const userExiste = await this.userReposatory.findById(id);
+        if (!userExiste)
+            throw new NotFoundException("uer not found");
+        let updateData = {};
+        if (newName !== undefined)
+            updateData.name = newName;
+        if (newEmail !== undefined)
+            updateData.email = newEmail;
+        if (newAge !== undefined)
+            updateData.age = newAge;
+        const updateUser = await this.userReposatory.update(id, updateData);
+        if (!updateUser)
+            throw new BadRequstException("thomthing wont error");
+        const { password, ...user } = updateUser;
+        return { message: "update successfully", data: user };
+    }
+    async followUser(userId, targetId) {
+        if (userId === targetId)
+            throw new BadRequstException("You cannot follow yourself");
+        const user = await this.userReposatory.findById(userId);
+        const targetUser = await this.userReposatory.findById(targetId);
+        if (!user || !targetUser)
+            throw new NotFoundException("User not found");
+        const alreadyFollowing = user.following?.some((id) => id.toString() === targetId);
+        if (alreadyFollowing)
+            throw new BadRequstException("You already follow this user");
+        if (targetUser.isPrivate)
+            throw new BadRequstException("This account is private");
+        await this.userReposatory.findByIdAndUpdate(userId, { $addToSet: { following: targetId } });
+        await this.userReposatory.findByIdAndUpdate(targetId, { $addToSet: { followers: userId } });
+        return { message: "Follow successfully" };
+    }
+    async unfollowUser(userId, targetId) {
+        if (userId === targetId)
+            throw new BadRequstException("Invalid user ID");
+        const user = await this.userReposatory.findById(userId);
+        const targetUser = await this.userReposatory.findById(targetId);
+        if (!user || !targetUser)
+            throw new NotFoundException("User not found");
+        const alreadyFollowing = user.following?.some((id) => id.toString() === targetId);
+        if (!alreadyFollowing)
+            throw new BadRequstException("You are not following this user");
+        await this.userReposatory.findByIdAndUpdate(userId, { $pull: { following: targetId } });
+        await this.userReposatory.findByIdAndUpdate(targetId, { $pull: { followers: userId } });
+        return { message: "Unfollow successfully" };
+    }
+    async searchUsers(search, userId) {
+        if (!search)
+            throw new BadRequstException("Search value is required");
+        const users = await this.userReposatory.findAll({
+            filter: { name: { $regex: search, $options: "i" }, _id: { $ne: userId } },
+            select: "-password -email"
+        });
+        return { message: "Users found successfully", data: users };
+    }
+    async getSuggestions(userId) {
+        const user = await this.userReposatory.findById(userId);
+        if (!user)
+            throw new NotFoundException("User not found");
+        const followingIds = user.following || [];
+        const users = await this.userReposatory.findAll({
+            filter: {
+                _id: {
+                    $nin: [userId, ...followingIds]
+                },
+                isPrivate: false
+            },
+            select: "-password -email"
+        });
+        return { message: "Suggestions retrieved successfully", data: users };
+    }
+    async updatePrivacy(userId, isPrivate) {
+        if (typeof isPrivate !== "boolean")
+            throw new BadRequstException("isPrivate must be boolean");
+        const user = await this.userReposatory.findById(userId);
+        if (!user)
+            throw new NotFoundException("User not found");
+        const updatedUser = await this.userReposatory.update(userId, { isPrivate });
+        if (!updatedUser)
+            throw new BadRequstException("Privacy update failed");
+        const { password, ...safeUser } = updatedUser;
+        return { message: "Privacy updated successfully", data: safeUser };
+    }
 }
