@@ -1,4 +1,4 @@
-import { Schema, model } from "mongoose";
+import { Schema, Types, model } from "mongoose";
 import { checkRole } from "../../common/enums/enum.js";
 const userSchema = new Schema({
     name: {
@@ -27,6 +27,10 @@ const userSchema = new Schema({
     role: {
         type: Number,
         default: checkRole.user
+    },
+    friends: {
+        type: [Types.ObjectId],
+        ref: 'user'
     },
     followers: {
         type: [Schema.Types.ObjectId],

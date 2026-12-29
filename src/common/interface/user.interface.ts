@@ -1,3 +1,4 @@
+import type { Types } from "mongoose"
 import type { checkRole } from "../enums/enum.js"
 
 
@@ -15,4 +16,5 @@ export interface IUser {
     followers?: string[]
     following?: string[]
     isPrivate?: boolean
+    friends?: Types.ObjectId[]
 }

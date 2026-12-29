@@ -13,6 +13,10 @@ const AdminrefreshSignature = process.env.REFRESH_SIGNATUER_ADMIN;
 const userMail = process.env.EMAIL_USER;
 const passwordMail = process.env.EMAIL_APP_PASSWORD;
 const redisUrl = process.env.REDIS_URI;
+const S3_ACCESS_KEY = process.env.EKIASJCYBLNJNJMWBSI;
+const S3_SECRIT_KEY = process.env.QQRV923HI39U23803J4U29083U;
+const S3_BUCKETNAME = process.env.SOCIALMEDAIA;
+const REGGION = process.env.US_EAST_1;
 export const env = {
     port,
     databaseUrl,
@@ -25,5 +29,9 @@ export const env = {
     AdminrefreshSignature,
     userMail,
     passwordMail,
-    redisUrl
+    redisUrl,
+    S3_ACCESS_KEY,
+    S3_SECRIT_KEY,
+    S3_BUCKETNAME,
+    REGGION
 };
